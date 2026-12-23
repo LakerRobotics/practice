@@ -1,0 +1,71 @@
+<?xml version="1.0"?>
+<!-- Laker Reach: six-wheel drive, a pivoting arm, a telescoping extension, and a claw that picks up cones and cubes.
+     Metres and kilograms. X = forward, Y = left, Z = up. The origin is on the floor under the middle of the robot. -->
+<robot name="Laker Reach">
+  <material name="blue"><color rgba="0.05 0.25 0.75 1"/></material>
+  <material name="gold"><color rgba="1.0 0.72 0.05 1"/></material>
+  <material name="metal"><color rgba="0.75 0.77 0.80 1"/></material>
+  <material name="black"><color rgba="0.08 0.08 0.09 1"/></material>
+  <material name="orange"><color rgba="0.95 0.35 0.05 1"/></material>
+
+  <link name="chassis">
+    <inertial><mass value="42"/></inertial>
+    <visual><origin xyz="0 0 0.10"/><geometry><box size="0.66 0.46 0.06"/></geometry><material name="metal"/></visual>
+    <visual><origin xyz="0.05 0 0.165"/><geometry><box size="0.30 0.24 0.07"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="0.37 0 0.175"/><geometry><box size="0.08 0.78 0.12"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="-0.37 0 0.175"/><geometry><box size="0.08 0.78 0.12"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 0.35 0.175"/><geometry><box size="0.66 0.08 0.12"/></geometry><material name="blue"/></visual>
+    <visual><origin xyz="0 -0.35 0.175"/><geometry><box size="0.66 0.08 0.12"/></geometry><material name="blue"/></visual>
+  </link>
+
+  <!-- Tower that carries the arm -->
+  <link name="tower">
+    <inertial><mass value="6"/></inertial>
+    <visual><origin xyz="0 0.14 0.42"/><geometry><box size="0.05 0.04 0.84"/></geometry><material name="gold"/></visual>
+    <visual><origin xyz="0 -0.14 0.42"/><geometry><box size="0.05 0.04 0.84"/></geometry><material name="gold"/></visual>
+    <visual><origin xyz="0 0 0.60"/><geometry><box size="0.04 0.24 0.04"/></geometry><material name="gold"/></visual>
+  </link>
+  <joint name="tower_mount" type="fixed"><parent link="chassis"/><child link="tower"/><origin xyz="-0.22 0 0.13"/></joint>
+
+  <!-- Arm: turns up and down on the tower. Zero is straight forward. -->
+  <link name="arm">
+    <inertial><mass value="3"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.045" length="0.22"/></geometry><material name="black"/></visual>
+    <visual><origin xyz="0.34 0 0"/><geometry><box size="0.70 0.07 0.07"/></geometry><material name="metal"/></visual>
+  </link>
+  <joint name="arm_pivot" type="revolute">
+    <parent link="tower"/><child link="arm"/><origin xyz="0 0 0.82"/>
+    <axis xyz="0 -1 0"/><limit lower="-0.85" upper="1.05" velocity="1.6" effort="220"/>
+  </joint>
+
+  <!-- Extension: slides out of the arm, carrying the claw -->
+  <link name="extension">
+    <inertial><mass value="2.5"/></inertial>
+    <visual><origin xyz="0.38 0 0"/><geometry><box size="0.70 0.045 0.045"/></geometry><material name="gold"/></visual>
+    <visual><origin xyz="0.74 0 0"/><geometry><box size="0.03 0.36 0.12"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.86 0.175 0"/><geometry><box size="0.22 0.02 0.10"/></geometry><material name="orange"/></visual>
+    <visual><origin xyz="0.86 -0.175 0"/><geometry><box size="0.22 0.02 0.10"/></geometry><material name="orange"/></visual>
+  </link>
+  <joint name="arm_extend" type="prismatic">
+    <parent link="arm"/><child link="extension"/><origin xyz="0 0 0"/>
+    <axis xyz="1 0 0"/><limit lower="0" upper="0.45" velocity="0.8" effort="400"/>
+  </joint>
+
+  <!-- Six wheels. "wheel" in a continuous joint's name makes it a drive wheel. -->
+  <link name="lf"><inertial><mass value="0.8"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.076" length="0.04"/></geometry><material name="black"/></visual></link>
+  <link name="lm"><inertial><mass value="0.8"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.076" length="0.04"/></geometry><material name="black"/></visual></link>
+  <link name="lb"><inertial><mass value="0.8"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.076" length="0.04"/></geometry><material name="black"/></visual></link>
+  <link name="rf"><inertial><mass value="0.8"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.076" length="0.04"/></geometry><material name="black"/></visual></link>
+  <link name="rm"><inertial><mass value="0.8"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.076" length="0.04"/></geometry><material name="black"/></visual></link>
+  <link name="rb"><inertial><mass value="0.8"/></inertial><visual><origin rpy="1.5708 0 0"/><geometry><cylinder radius="0.076" length="0.04"/></geometry><material name="black"/></visual></link>
+  <joint name="wheel_lf" type="continuous"><parent link="chassis"/><child link="lf"/><origin xyz="0.25 0.27 0.076"/><axis xyz="0 1 0"/><limit velocity="42" effort="10"/></joint>
+  <joint name="wheel_lm" type="continuous"><parent link="chassis"/><child link="lm"/><origin xyz="0 0.27 0.076"/><axis xyz="0 1 0"/><limit velocity="42" effort="10"/></joint>
+  <joint name="wheel_lb" type="continuous"><parent link="chassis"/><child link="lb"/><origin xyz="-0.25 0.27 0.076"/><axis xyz="0 1 0"/><limit velocity="42" effort="10"/></joint>
+  <joint name="wheel_rf" type="continuous"><parent link="chassis"/><child link="rf"/><origin xyz="0.25 -0.27 0.076"/><axis xyz="0 1 0"/><limit velocity="42" effort="10"/></joint>
+  <joint name="wheel_rm" type="continuous"><parent link="chassis"/><child link="rm"/><origin xyz="0 -0.27 0.076"/><axis xyz="0 1 0"/><limit velocity="42" effort="10"/></joint>
+  <joint name="wheel_rb" type="continuous"><parent link="chassis"/><child link="rb"/><origin xyz="-0.25 -0.27 0.076"/><axis xyz="0 1 0"/><limit velocity="42" effort="10"/></joint>
+
+  <!-- Where pieces are grabbed (hold E) and released (Q) -->
+  <intake link="extension" xyz="0.90 0 0" diameter="0.45"/>
+  <ejector link="extension" xyz="0.90 0 0" direction="1 0 0" velocity="0.8"/>
+</robot>

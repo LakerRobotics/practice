@@ -1,0 +1,66 @@
+{
+  "public": {
+    "2026rebuilt": {
+      "name": "FRC Rebuilt 2026",
+      "isDefault": true,
+      "autonomousTime": 20,
+      "teleopTime": 110,
+      "endgameTime": 30,
+      "ignoreRotation": true,
+      "maxHeight": 0.762,
+      "heightLimitPenalty": 0,
+      "sideMaxExtension": 0.3048,
+      "sideExtensionPenalty": 0
+    },
+    "2025reefscape": {
+      "name": "FRC Reefscape 2025",
+      "isDefault": true,
+      "autonomousTime": 15,
+      "teleopTime": 135,
+      "endgameTime": 20,
+      "ignoreRotation": true,
+      "maxHeight": -1,
+      "heightLimitPenalty": 0,
+      "sideMaxExtension": 0.4572,
+      "sideExtensionPenalty": 0
+    },
+    "2024crescendo": {
+      "name": "FRC Crescendo 2024",
+      "isDefault": true,
+      "autonomousTime": 15,
+      "teleopTime": 135,
+      "endgameTime": 20,
+      "ignoreRotation": true,
+      "maxHeight": 1.2192,
+      "heightLimitPenalty": 2,
+      "sideMaxExtension": 0.3048,
+      "sideExtensionPenalty": 2
+    },
+    "2023chargedup": {
+      "name": "FRC Charged Up 2023",
+      "isDefault": true,
+      "autonomousTime": 15,
+      "teleopTime": 135,
+      "endgameTime": 30,
+      "ignoreRotation": true,
+      "maxHeight": 1.9812,
+      "heightLimitPenalty": 5,
+      "sideMaxExtension": 1.2192,
+      "sideExtensionPenalty": 5
+    }
+  },
+  "private": {
+    "matchtest": {
+      "name": "Match Test",
+      "isDefault": true,
+      "autonomousTime": 5,
+      "teleopTime": 15,
+      "endgameTime": 5,
+      "ignoreRotation": true,
+      "maxHeight": -1,
+      "heightLimitPenalty": 0,
+      "sideMaxExtension": -1,
+      "sideExtensionPenalty": 0
+    }
+  }
+}

@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<!-- Made by from-armlab.mjs from 5053-ManualPickup.source.html. Weights, motor speeds and the swerve drive are estimates. -->
+<robot name="5053 Manual Pickup">
+  <link name="chassis">
+    <inertial><mass value="45"/></inertial>
+    <visual><origin xyz="-0.2794 0.2794 0.1524" rpy="0 0 0"/><geometry><box size="0.1524 0.1524 0.127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="-0.1524 0.2286 0.4318" rpy="0 -1.03037 0"/><geometry><box size="0.59242 0.04064 0.04064"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+    <visual><origin xyz="-0.2794 -0.2794 0.1524" rpy="0 0 0"/><geometry><box size="0.1524 0.1524 0.127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="-0.1524 -0.2286 0.4318" rpy="0 -1.03037 0"/><geometry><box size="0.59242 0.04064 0.04064"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+    <visual><origin xyz="0 0.3937 0.127" rpy="0 0 0"/><geometry><box size="0.9144 0.0762 0.127"/></geometry><material name="c1862bc"><color rgba="0.094 0.384 0.737 1"/></material></visual>
+    <visual><origin xyz="-0.4191 0 0.127" rpy="0 0 0"/><geometry><box size="0.0762 0.7112 0.127"/></geometry><material name="c1862bc"><color rgba="0.094 0.384 0.737 1"/></material></visual>
+    <visual><origin xyz="0 0.3302 0.1778" rpy="0 0 0"/><geometry><box size="0.762 0.0508 0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0 0.2286 0.6858" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0635" length="0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0 0.2286 0.6858" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0381" length="0.05842"/></geometry><material name="cffa43e"><color rgba="1 0.643 0.243 1"/></material></visual>
+    <visual><origin xyz="0.2794 0.2794 0.1524" rpy="0 0 0"/><geometry><box size="0.1524 0.1524 0.127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0.1524 0.2286 0.4318" rpy="0 1.03037 0"/><geometry><box size="0.59242 0.04064 0.04064"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+    <visual><origin xyz="0.2794 -0.2794 0.1524" rpy="0 0 0"/><geometry><box size="0.1524 0.1524 0.127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0.1524 -0.2286 0.4318" rpy="0 1.03037 0"/><geometry><box size="0.59242 0.04064 0.04064"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+    <visual><origin xyz="0 -0.3937 0.127" rpy="0 0 0"/><geometry><box size="0.9144 0.0762 0.127"/></geometry><material name="c1862bc"><color rgba="0.094 0.384 0.737 1"/></material></visual>
+    <visual><origin xyz="0.4191 0 0.127" rpy="0 0 0"/><geometry><box size="0.0762 0.7112 0.127"/></geometry><material name="c1862bc"><color rgba="0.094 0.384 0.737 1"/></material></visual>
+    <visual><origin xyz="0 -0.3302 0.1778" rpy="0 0 0"/><geometry><box size="0.762 0.0508 0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0 -0.2286 0.6858" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0635" length="0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0 -0.2286 0.6858" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0381" length="0.05842"/></geometry><material name="cffa43e"><color rgba="1 0.643 0.243 1"/></material></visual>
+    <visual><origin xyz="0 0 0.1524" rpy="0 0 0"/><geometry><box size="0.762 0.6604 0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0 0 0.254" rpy="0 0 0"/><geometry><box size="0.2032 0.1524 0.1524"/></geometry><material name="c182331"><color rgba="0.094 0.137 0.192 1"/></material></visual>
+    <visual><origin xyz="0 0 0.6858" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.4572"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <link name="module_left_back">
+    <inertial><mass value="1.5"/></inertial>
+    <visual><origin xyz="0 0 0.06096" rpy="0 0 0"/><geometry><box size="0.06096 0.06096 0.0127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+  </link>
+  <joint name="steer_left_back" type="continuous"><parent link="chassis"/><child link="module_left_back"/><origin xyz="-0.2794 0.3048 0.0508" rpy="0 0 0"/><axis xyz="0 0 1"/><limit velocity="12" effort="60"/></joint>
+  <link name="wheel_left_back">
+    <inertial><mass value="1"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0508" length="0.0508"/></geometry><material name="c182331"><color rgba="0.094 0.137 0.192 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.05334"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <joint name="wheel_left_back" type="continuous"><parent link="module_left_back"/><child link="wheel_left_back"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit velocity="75" effort="10"/></joint>
+  <link name="module_right_back">
+    <inertial><mass value="1.5"/></inertial>
+    <visual><origin xyz="0 0 0.06096" rpy="0 0 0"/><geometry><box size="0.06096 0.06096 0.0127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+  </link>
+  <joint name="steer_right_back" type="continuous"><parent link="chassis"/><child link="module_right_back"/><origin xyz="-0.2794 -0.3048 0.0508" rpy="0 0 0"/><axis xyz="0 0 1"/><limit velocity="12" effort="60"/></joint>
+  <link name="wheel_right_back">
+    <inertial><mass value="1"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0508" length="0.0508"/></geometry><material name="c182331"><color rgba="0.094 0.137 0.192 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.05334"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <joint name="wheel_right_back" type="continuous"><parent link="module_right_back"/><child link="wheel_right_back"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit velocity="75" effort="10"/></joint>
+  <link name="module_left_front">
+    <inertial><mass value="1.5"/></inertial>
+    <visual><origin xyz="0 0 0.06096" rpy="0 0 0"/><geometry><box size="0.06096 0.06096 0.0127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+  </link>
+  <joint name="steer_left_front" type="continuous"><parent link="chassis"/><child link="module_left_front"/><origin xyz="0.2794 0.3048 0.0508" rpy="0 0 0"/><axis xyz="0 0 1"/><limit velocity="12" effort="60"/></joint>
+  <link name="wheel_left_front">
+    <inertial><mass value="1"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0508" length="0.0508"/></geometry><material name="c182331"><color rgba="0.094 0.137 0.192 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.05334"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <joint name="wheel_left_front" type="continuous"><parent link="module_left_front"/><child link="wheel_left_front"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit velocity="75" effort="10"/></joint>
+  <link name="module_right_front">
+    <inertial><mass value="1.5"/></inertial>
+    <visual><origin xyz="0 0 0.06096" rpy="0 0 0"/><geometry><box size="0.06096 0.06096 0.0127"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+  </link>
+  <joint name="steer_right_front" type="continuous"><parent link="chassis"/><child link="module_right_front"/><origin xyz="0.2794 -0.3048 0.0508" rpy="0 0 0"/><axis xyz="0 0 1"/><limit velocity="12" effort="60"/></joint>
+  <link name="wheel_right_front">
+    <inertial><mass value="1"/></inertial>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0508" length="0.0508"/></geometry><material name="c182331"><color rgba="0.094 0.137 0.192 1"/></material></visual>
+    <visual><origin xyz="0 0 0" rpy="1.5708 0 0"/><geometry><cylinder radius="0.0254" length="0.05334"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <joint name="wheel_right_front" type="continuous"><parent link="module_right_front"/><child link="wheel_right_front"/><origin xyz="0 0 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit velocity="75" effort="10"/></joint>
+  <link name="stage0">
+    <inertial><mass value="2.2"/></inertial>
+    <visual><origin xyz="0.1778 0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.06604 0.08128"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0.1778 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.06604 0.08128"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+  </link>
+  <link name="stage1">
+    <inertial><mass value="1.6"/></inertial>
+    <visual><origin xyz="0.1778 0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.05486 0.06909"/></geometry><material name="c00ad97"><color rgba="0 0.678 0.592 1"/></material></visual>
+    <visual><origin xyz="0.1778 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.05486 0.06909"/></geometry><material name="c00ad97"><color rgba="0 0.678 0.592 1"/></material></visual>
+  </link>
+  <link name="stage2">
+    <inertial><mass value="1.2"/></inertial>
+    <visual><origin xyz="0.1778 0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.04369 0.0569"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+    <visual><origin xyz="0.1778 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.04369 0.0569"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <link name="stage3">
+    <inertial><mass value="0.9"/></inertial>
+    <visual><origin xyz="0.1778 0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.03251 0.0447"/></geometry><material name="c00ad97"><color rgba="0 0.678 0.592 1"/></material></visual>
+    <visual><origin xyz="0.1778 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.03251 0.0447"/></geometry><material name="c00ad97"><color rgba="0 0.678 0.592 1"/></material></visual>
+  </link>
+  <link name="stage4">
+    <inertial><mass value="0.7"/></inertial>
+    <visual><origin xyz="0.1778 0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.02134 0.03251"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+    <visual><origin xyz="0.1778 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.3556 0.02134 0.03251"/></geometry><material name="cadc2cf"><color rgba="0.678 0.761 0.812 1"/></material></visual>
+  </link>
+  <joint name="shoulder" type="revolute"><parent link="chassis"/><child link="stage0"/><origin xyz="0 0 0.6858" rpy="0 -1.5708 0"/><axis xyz="0 -1 0"/><limit lower="-1.5708" upper="2.26893" velocity="1.8" effort="260"/></joint>
+  <joint name="extend1" type="prismatic"><parent link="stage0"/><child link="stage1"/><origin xyz="0.0254 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0" upper="0.29845" velocity="0.35" effort="600"/></joint>
+  <joint name="extend2" type="prismatic"><parent link="stage1"/><child link="stage2"/><origin xyz="0.0254 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0" upper="0.29845" velocity="0.35" effort="600"/><mimic joint="extend1"/></joint>
+  <joint name="extend3" type="prismatic"><parent link="stage2"/><child link="stage3"/><origin xyz="0.0254 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0" upper="0.29845" velocity="0.35" effort="600"/><mimic joint="extend1"/></joint>
+  <joint name="extend4" type="prismatic"><parent link="stage3"/><child link="stage4"/><origin xyz="0.0254 0 0" rpy="0 0 0"/><axis xyz="1 0 0"/><limit lower="0" upper="0.29845" velocity="0.35" effort="600"/><mimic joint="extend1"/></joint>
+  <link name="hand">
+    <inertial><mass value="1.2"/></inertial>
+    <visual><origin xyz="0 0.16256 0" rpy="0 0 0"/><geometry><box size="0.03048 0.06096 0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="0 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.03048 0.06096 0.0508"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="-0.127 0 0" rpy="0 0 0"/><geometry><box size="0.0254 0.3302 0.0254"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="-0.0635 0.16256 0" rpy="0 0 0"/><geometry><box size="0.127 0.0254 0.0254"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+    <visual><origin xyz="-0.0635 -0.16256 0" rpy="0 0 0"/><geometry><box size="0.127 0.0254 0.0254"/></geometry><material name="c20344a"><color rgba="0.125 0.204 0.29 1"/></material></visual>
+  </link>
+  <joint name="wrist_level" type="revolute"><parent link="stage4"/><child link="hand"/><origin xyz="0.3556 0 0" rpy="0 1.5708 0"/><axis xyz="0 -1 0"/><limit lower="-2.26893" upper="1.5708" velocity="6" effort="80"/><mimic joint="shoulder" multiplier="-1"/></joint>
+  <link name="jaw_right">
+    <inertial><mass value="0.4"/></inertial>
+    <visual><origin xyz="-0.01905 0 0" rpy="0 0 0"/><geometry><box size="0.2159 0.0254 0.0254"/></geometry><material name="c00ad97"><color rgba="0 0.678 0.592 1"/></material></visual>
+    <visual><origin xyz="-0.03683 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03556" length="0.1016"/></geometry><material name="cffa43e"><color rgba="1 0.643 0.243 1"/></material></visual>
+    <visual><origin xyz="0.03683 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03556" length="0.1016"/></geometry><material name="cffa43e"><color rgba="1 0.643 0.243 1"/></material></visual>
+  </link>
+  <joint name="jaw_right" type="prismatic"><parent link="hand"/><child link="jaw_right"/><origin xyz="0 -0.14732 0" rpy="0 0 0"/><axis xyz="0 1 0"/><limit lower="0" upper="0.05715" velocity="0.15" effort="120"/></joint>
+  <link name="jaw_left">
+    <inertial><mass value="0.4"/></inertial>
+    <visual><origin xyz="-0.01905 0 0" rpy="0 0 0"/><geometry><box size="0.2159 0.0254 0.0254"/></geometry><material name="c00ad97"><color rgba="0 0.678 0.592 1"/></material></visual>
+    <visual><origin xyz="-0.03683 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03556" length="0.1016"/></geometry><material name="cffa43e"><color rgba="1 0.643 0.243 1"/></material></visual>
+    <visual><origin xyz="0.03683 0 0" rpy="0 0 0"/><geometry><cylinder radius="0.03556" length="0.1016"/></geometry><material name="cffa43e"><color rgba="1 0.643 0.243 1"/></material></visual>
+  </link>
+  <joint name="jaw_left" type="prismatic"><parent link="hand"/><child link="jaw_left"/><origin xyz="0 0.14732 0" rpy="0 0 0"/><axis xyz="0 -1 0"/><limit lower="0" upper="0.05715" velocity="0.15" effort="120"/><mimic joint="jaw_right"/></joint>
+  <intake link="hand" xyz="0 0 0" diameter="0.3556"/>
+  <ejector link="hand" xyz="0 0 0" velocity="0.05"/>
+</robot>
